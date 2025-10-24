@@ -1,0 +1,13 @@
+{
+  "name": "TypeScript/Node.js",
+  "setup": "node",
+  "node-version": "18",
+  "package-manager": "pnpm",
+  "cache": "pnpm",
+  "install": "pnpm install",
+  "build": "pnpm build",
+  "test": "pnpm test",
+  "lint": "pnpm lint",
+  "format": "pnpm format -- --check"
+}
+

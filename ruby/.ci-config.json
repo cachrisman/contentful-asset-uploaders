@@ -1,0 +1,10 @@
+{
+  "name": "Ruby",
+  "setup": "ruby",
+  "ruby-version": "3.2",
+  "cache": "bundler",
+  "install": "bundle install",
+  "test": "bundle exec rspec",
+  "lint": "bundle exec rubocop"
+}
+

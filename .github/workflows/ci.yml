@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+env:
+  PNPM_VERSION: 10.19.0
+
+jobs:
+  # Build and test all languages
+  build:
+    name: ${{ matrix.lang }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [ts, python, ruby, php, csharp, java]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read config
+        id: config
+        run: |
+          cat ${{ matrix.lang }}/.ci-config.json | jq -r 'to_entries[] | "\(.key)=\(.value)"' >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm (Node.js)
+        if: contains(steps.config.outputs.setup, 'node')
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        if: contains(steps.config.outputs.setup, 'node')
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ steps.config.outputs.node-version || '18' }}
+          cache: 'pnpm'
+
+      - name: Setup Python
+        if: contains(steps.config.outputs.setup, 'python')
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ steps.config.outputs.python-version || '3.11' }}
+          cache: 'pip'
+          cache-dependency-path: '${{ matrix.lang }}/pyproject.toml'
+
+      - name: Setup Ruby
+        if: contains(steps.config.outputs.setup, 'ruby')
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ steps.config.outputs.ruby-version || '3.2' }}
+          bundler-cache: true
+          working-directory: ${{ matrix.lang }}
+
+      - name: Setup PHP
+        if: contains(steps.config.outputs.setup, 'php')
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ steps.config.outputs.php-version || '8.2' }}
+          extensions: ${{ steps.config.outputs.php-extensions || 'mbstring, xml' }}
+          tools: composer:v2
+
+      - name: Setup .NET
+        if: contains(steps.config.outputs.setup, 'dotnet')
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.config.outputs.dotnet-version || '6.0.x' }}
+
+      - name: Setup Java
+        if: contains(steps.config.outputs.setup, 'java')
+        uses: actions/setup-java@v4
+        with:
+          distribution: ${{ steps.config.outputs.java-distribution || 'temurin' }}
+          java-version: ${{ steps.config.outputs.java-version || '11' }}
+          cache: 'maven'
+
+      - name: Install
+        working-directory: ${{ matrix.lang }}
+        run: ${{ steps.config.outputs.install }}
+
+      - name: Build
+        if: steps.config.outputs.build != ''
+        working-directory: ${{ matrix.lang }}
+        run: ${{ steps.config.outputs.build }}
+
+      - name: Test
+        working-directory: ${{ matrix.lang }}
+        run: ${{ steps.config.outputs.test }}
+
+      - name: Lint
+        if: steps.config.outputs.lint != ''
+        working-directory: ${{ matrix.lang }}
+        run: ${{ steps.config.outputs.lint }}
+
+      - name: Type Check
+        if: steps.config.outputs.type-check != ''
+        working-directory: ${{ matrix.lang }}
+        run: ${{ steps.config.outputs.type-check }}
+
+      - name: Format Check
+        if: steps.config.outputs.format != ''
+        working-directory: ${{ matrix.lang }}
+        run: ${{ steps.config.outputs.format }}
+

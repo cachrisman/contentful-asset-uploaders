@@ -1,0 +1,9 @@
+{
+  "name": "C#",
+  "setup": "dotnet",
+  "dotnet-version": "6.0.x",
+  "install": "dotnet restore",
+  "build": "dotnet build --no-restore",
+  "test": "dotnet test --no-build --verbosity normal"
+}
+
