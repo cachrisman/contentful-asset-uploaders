@@ -1,0 +1,12 @@
+{
+  "name": "PHP",
+  "setup": "php",
+  "php-version": "8.2",
+  "php-extensions": "mbstring, xml, ctype, json, fileinfo",
+  "cache": "composer",
+  "install": "composer install --prefer-dist --no-progress",
+  "test": "composer test",
+  "lint": "composer cs-check",
+  "type-check": "composer stan"
+}
+

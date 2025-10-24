@@ -1,0 +1,52 @@
+{
+  "name": "@contentful-uploaders/ts",
+  "version": "1.0.0",
+  "description": "TypeScript/Node.js CLI tool for uploading assets to Contentful",
+  "main": "dist/index.js",
+  "bin": {
+    "contentful-upload": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/cli.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "format": "prettier --write src/**/*.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "contentful-management": "^11.61.0",
+    "mime-types": "^3.0.1",
+    "ora": "^9.0.0",
+    "p-limit": "^7.2.0",
+    "yargs": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^24.9.1",
+    "@types/yargs": "^17.0.34",
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "@typescript-eslint/parser": "^8.46.2",
+    "eslint": "^9.38.0",
+    "jest": "^30.2.0",
+    "prettier": "^3.6.2",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "contentful",
+    "upload",
+    "assets",
+    "cli",
+    "typescript",
+    "node"
+  ],
+  "author": "Your Organization",
+  "license": "MIT"
+}

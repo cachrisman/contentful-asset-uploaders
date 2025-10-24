@@ -1,0 +1,39 @@
+{
+  "name": "contentful-asset-uploaders",
+  "version": "1.0.0",
+  "description": "Multi-language CLI tools and modules for uploading and publishing assets to Contentful",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "turbo run format",
+    "clean": "turbo run clean",
+    "dev": "turbo run dev"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "eslint": "^9.38.0",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.8",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cachrisman/contentful-asset-uploaders.git"
+  },
+  "keywords": [
+    "contentful",
+    "upload",
+    "assets",
+    "cli",
+    "multi-language",
+    "monorepo"
+  ],
+  "author": "Charlie Chrisman <charlie.chrisman@gmail.com>",
+  "license": "MIT",
+  "packageManager": "pnpm@10.19.0"
+}

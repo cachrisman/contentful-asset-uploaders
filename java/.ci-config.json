@@ -1,0 +1,11 @@
+{
+  "name": "Java",
+  "setup": "java",
+  "java-version": "11",
+  "java-distribution": "temurin",
+  "cache": "maven",
+  "install": "mvn clean install -DskipTests",
+  "test": "mvn test",
+  "lint": "mvn verify"
+}
+
