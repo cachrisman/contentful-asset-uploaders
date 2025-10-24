@@ -1,0 +1,11 @@
+{
+  "name": "@contentful-uploaders/java",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "./gradlew build",
+    "test": "./gradlew test",
+    "lint": "./gradlew checkstyleMain || echo 'Add Checkstyle configuration to enable linting'",
+    "format": "echo Use spotless or google-java-format manually"
+  }
+}

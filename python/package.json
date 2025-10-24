@@ -1,0 +1,11 @@
+{
+  "name": "@contentful-uploaders/python",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo Python build step is not required",
+    "test": "pytest",
+    "lint": "black --check src tests",
+    "format": "black src tests"
+  }
+}

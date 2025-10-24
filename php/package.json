@@ -1,0 +1,11 @@
+{
+  "name": "@contentful-uploaders/php",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo PHP build step is not required",
+    "test": "composer test",
+    "lint": "sh -c 'find src -name \"*.php\" -print0 | xargs -0 -n1 php -l'",
+    "format": "echo Use php-cs-fixer or PHPCBF manually"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "contentful-asset-uploaders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-language monorepo for uploading and publishing assets to Contentful.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "turbo run format",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "turbo": "^2.5.8",
+    "prettier": "^3.6.2"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx,jsx,json,md,yml,yaml}": "pnpm exec prettier --write",
+    "python/**/*.py": "node scripts/run-if-available.mjs black",
+    "ruby/**/*.rb": "node scripts/run-if-available.mjs rubocop -A"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cachrisman/contentful-asset-uploaders.git"
+  },
+  "keywords": [
+    "contentful",
+    "upload",
+    "assets",
+    "cli",
+    "multi-language",
+    "monorepo"
+  ],
+  "author": "Charlie Chrisman <charlie.chrisman@gmail.com>",
+  "packageManager": "pnpm@10.19.0"
+}

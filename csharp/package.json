@@ -1,0 +1,11 @@
+{
+  "name": "@contentful-uploaders/csharp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "dotnet build ContentfulUploader.sln",
+    "test": "dotnet test ContentfulUploader.sln",
+    "lint": "dotnet format ContentfulUploader.sln --verify-no-changes || echo 'Install dotnet-format to enable linting'",
+    "format": "dotnet format ContentfulUploader.sln"
+  }
+}

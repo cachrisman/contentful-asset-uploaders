@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contentful-uploader-python"
+version = "1.0.0"
+description = "Python CLI for uploading assets to Contentful"
+authors = [{name = "Contentful Uploaders"}]
+requires-python = ">=3.9"
+dependencies = [
+  "contentful-management>=2.14.0",
+  "requests>=2.31.0",
+  "click>=8.1.7"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-mock>=3.12",
+  "black>=23.12",
+  "mypy>=1.8",
+  "types-requests"
+]
+
+[project.scripts]
+contentful-uploader-python = "contentful_uploader.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--maxfail=1 --disable-warnings"
+
+[tool.black]
+line-length = 100

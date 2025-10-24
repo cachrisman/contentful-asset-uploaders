@@ -1,0 +1,11 @@
+{
+  "name": "@contentful-uploaders/ruby",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo Ruby build step is not required",
+    "test": "bundle exec rspec",
+    "lint": "bundle exec rubocop",
+    "format": "bundle exec rubocop -A"
+  }
+}
