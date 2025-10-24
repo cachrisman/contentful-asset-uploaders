@@ -51,7 +51,7 @@ You can set these environment variables instead of using CLI flags:
 ### Programmatic Usage
 
 ```typescript
-import { ContentfulUploader } from '@contentful-uploaders/node';
+import { ContentfulUploader } from '@contentful-uploaders/ts';
 
 const uploader = new ContentfulUploader({
   spaceId: 'your-space-id',

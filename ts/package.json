@@ -1,5 +1,5 @@
 {
-  "name": "@contentful-uploaders/node",
+  "name": "@contentful-uploaders/ts",
   "version": "1.0.0",
   "description": "TypeScript/Node.js CLI tool for uploading assets to Contentful",
   "main": "dist/index.js",

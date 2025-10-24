@@ -9,7 +9,7 @@ This monorepo provides a unified set of CLI tools for uploading assets to Conten
 ## Language Implementations
 
 ### TypeScript/Node.js
-- **Location**: `./node/`
+- **Location**: `./ts/`
 - **CLI**: `contentful-upload`
 - **Features**: Async/await, TypeScript, Jest testing
 - **Dependencies**: contentful-management, yargs, p-limit
@@ -64,7 +64,7 @@ This monorepo provides a unified set of CLI tools for uploading assets to Conten
 
 2. **Choose your language** and navigate to the appropriate directory:
    ```bash
-   cd node        # TypeScript/Node.js
+   cd ts          # TypeScript/Node.js
    cd python      # Python
    cd ruby        # Ruby
    cd php         # PHP
